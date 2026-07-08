@@ -378,6 +378,10 @@ int isolate_prefork(const struct ctx *c)
  */
 void isolate_postfork(const struct ctx *c)
 {
+	(void)c;
+	warn("WARNING: seccomp is disabled and it's very insecure. "
+	     "If you resort to using this you should probably contact whoever originally shipped you this passt binary.");
+#if 0
 	struct sock_fprog prog;
 
 	prctl(PR_SET_DUMPABLE, 0);
@@ -402,4 +406,5 @@ void isolate_postfork(const struct ctx *c)
 	if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) ||
 	    prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog))
 		die_perror("Failed to apply seccomp filter");
+#endif
 }

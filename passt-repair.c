@@ -156,8 +156,13 @@ int main(int argc, char **argv)
 	struct stat sb;
 	int op;
 
+	FPRINTF(stderr,
+		"WARNING: seccomp is disabled and it's very insecure. "
+		"If you resort to using this you should probably contact whoever originally shipped you this passt binary.\n");
+
 	prctl(PR_SET_DUMPABLE, 0);
 
+#if 0
 	prog.len = (unsigned short)sizeof(filter_repair) /
 				   sizeof(filter_repair[0]);
 	prog.filter = filter_repair;
@@ -166,6 +171,9 @@ int main(int argc, char **argv)
 		FPRINTF(stderr, "Failed to apply seccomp filter\n");
 		_exit(1);
 	}
+#else
+	(void)prog;
+#endif
 
 	iov = (struct iovec){ &cmd, sizeof(cmd) };
 	msg = (struct msghdr){ .msg_name = NULL, .msg_namelen = 0,

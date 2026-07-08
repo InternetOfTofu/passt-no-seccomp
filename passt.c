@@ -341,6 +341,10 @@ int main(int argc, char **argv)
 
 	arch_avx2_exec(argv);
 
+	FPRINTF(stderr,
+		"WARNING: seccomp is disabled and it's very insecure. "
+		"If you resort to using this you should probably contact whoever originally shipped you this passt binary.\n");
+
 	isolate_initial(argc, argv);
 
 	sigemptyset(&sa.sa_mask);

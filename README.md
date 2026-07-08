@@ -43,6 +43,12 @@ li {
 }
 </style>
 
+# Branch Note: Seccomp Disabled
+
+The sole purpose of this branch is to disable `seccomp` because distros are shipping with a seccomp-broken `passt`.
+
+---
+
 # passt: Plug A Simple Socket Transport
 
 _passt_ implements a translation layer between a Layer-2 network interface and

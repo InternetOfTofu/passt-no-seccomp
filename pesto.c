@@ -323,14 +323,22 @@ int main(int argc, char **argv)
 	int optname, ret, s;
 	uint32_t s_version;
 
+	FPRINTF(stderr,
+		"WARNING: seccomp is disabled and it's very insecure. "
+		"If you resort to using this you should probably contact whoever originally shipped you this passt binary.\n");
+
 	prctl(PR_SET_DUMPABLE, 0);
 
+#if 0
 	prog.len = (unsigned short)sizeof(filter_pesto) /
 				   sizeof(filter_pesto[0]);
 	prog.filter = filter_pesto;
 	if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) ||
 	    prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog))
 		die("Failed to apply seccomp filter");
+#else
+	(void)prog;
+#endif
 
 	/* Explicitly set stdout buffer, otherwise printf() might allocate,
 	 * breaking our seccomp profile.
